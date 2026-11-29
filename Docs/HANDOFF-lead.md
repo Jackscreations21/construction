@@ -113,3 +113,12 @@ Consciously skipped (reasons in those docs / helper reports): NEC 210.52 outlet 
 interiors for service calls, one- and three-story storefront plans, `ContractorJobSite` plate splices not checked.
 Operating notes: a full suite run takes about 9 minutes. `unity-run.sh` treats a lock older than 20 minutes as stale; fine at 9 minutes, but
 touch the lock during anything longer. Unpicked big features (bidding, permits, safety, co-op, walkthroughs) are still not started.
+
+## Update 2026-11-28 (later): cheat menu + Windows build
+- Cheat menu on **F1** (`Scripts/Cheats/`, `Tests/CheatMenuTests.cs`): money, pay off loans, set stage, max reputation, time skips, freeze time,
+  season, weather, free building, relaxed, fill stock, all tools, cure concrete, pass inspection, fly, fast walk, teleports. Saves a "cheats used" flag.
+- Windows build: `-executeMethod Groundbreak.EditorTools.BuildGame.BuildWindows` (through `unity-run.sh`) writes `Builds/Groundbreak/Groundbreak.exe`
+  (194 MB, gitignored, ~1.5 min). Scene `Assets/Groundbreak/Scenes/Main.unity`. The script adds temporary keep materials so runtime `Shader.Find`
+  shaders are in the build; `GraphicsSettings` fog stripping set to custom (committed on purpose).
+- Full run: 316 total, 310 passed, 0 failed, 6 skipped by design (the sixth is the windowed-only cheat menu capture).
+- NOT verified: the exe has never been launched and no one has played hands-on. The user is the first tester; expect a bug list from them.
